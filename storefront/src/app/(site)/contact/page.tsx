@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ContactInquiryForm from "@/components/forms/ContactInquiryForm";
+import { BUSINESS_PHONE, BUSINESS_PHONE_DISPLAY } from "@/lib/site";
 
 const infoCards = [
   {
@@ -31,7 +32,7 @@ const infoCards = [
   },
   {
     title: "Phone",
-    body: ["604-779-4196"],
+    body: [BUSINESS_PHONE_DISPLAY],
     icon: (
       <svg aria-hidden="true" viewBox="0 0 24 24" className="h-7 w-7">
         <path
@@ -229,10 +230,10 @@ export default function ContactPage() {
               Call Us
             </p>
             <Link
-              href="tel:6047794196"
+              href={`tel:${BUSINESS_PHONE}`}
               className="mt-3 block text-3xl leading-[1] [font-family:Georgia,Times,'Times_New_Roman',serif] transition hover:text-[#f1c269]"
             >
-              604-779-4196
+              {BUSINESS_PHONE_DISPLAY}
             </Link>
             <p className="mt-3 text-sm leading-7 text-white/72">
               We’re happy to answer your questions.
