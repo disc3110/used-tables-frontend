@@ -7,8 +7,8 @@ export const SITE_DESCRIPTION =
   "Shop quality used pool tables in Vancouver. Professional installation, new cloth options, accessories included, and delivery throughout Metro Vancouver. Ping pong tables and grills also available.";
 export const BUSINESS_DESCRIPTION =
   "Used pool tables, ping pong tables, grills, delivery, and installation across Metro Vancouver.";
-export const BUSINESS_PHONE = "+16047794196";
-export const BUSINESS_PHONE_DISPLAY = "604-779-4196";
+export const BUSINESS_PHONE_DISPLAY = "778-837-0246";
+export const BUSINESS_PHONE = `+1${BUSINESS_PHONE_DISPLAY.replace(/-/g, "")}`;
 export const BUSINESS_EMAIL = "sales@usedpooltablesvancouver.com";
 export const CURRENCY = "CAD";
 

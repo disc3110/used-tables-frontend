@@ -2,6 +2,7 @@ import Link from "next/link";
 import {
   BUSINESS_ADDRESS,
   BUSINESS_NAME,
+  BUSINESS_PHONE,
   BUSINESS_PHONE_DISPLAY,
 } from "@/lib/site";
 
@@ -27,7 +28,7 @@ const serviceAreas = [
 ];
 
 const contactLinks = [
-  { label: BUSINESS_PHONE_DISPLAY, href: "tel:6047794196" },
+  { label: BUSINESS_PHONE_DISPLAY, href: `tel:${BUSINESS_PHONE}` },
   {
     label: "sales@usedpooltablesvancouver.com",
     href: "mailto:sales@usedpooltablesvancouver.com",
