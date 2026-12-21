@@ -22,14 +22,20 @@ export class InquiriesService {
     private readonly config: ConfigService,
   ) {}
 
+  private get emailNotificationsEnabled() {
+    return this.config.get<boolean>("INQUIRY_EMAIL_NOTIFICATIONS") === true;
+  }
+
   async createContactInquiry(payload: CreateContactInquiryDto) {
     const inquiry = await this.prisma.contactInquiry.create({ data: payload });
 
-    void this.mail.send({
-      to: SALES_EMAIL,
-      subject: `New Contact Message — ${payload.subject}`,
-      html: contactInquiryInternal(payload),
-    });
+    if (this.emailNotificationsEnabled) {
+      void this.mail.send({
+        to: SALES_EMAIL,
+        subject: `New Contact Message — ${payload.subject}`,
+        html: contactInquiryInternal(payload),
+      });
+    }
 
     return { id: inquiry.id, status: "received" };
   }
@@ -37,11 +43,13 @@ export class InquiriesService {
   async createQuoteRequest(payload: CreateQuoteRequestDto) {
     const inquiry = await this.prisma.quoteRequest.create({ data: payload });
 
-    void this.mail.send({
-      to: SALES_EMAIL,
-      subject: `New Quote Request — ${payload.productSlug}`,
-      html: quoteRequestInternal(payload),
-    });
+    if (this.emailNotificationsEnabled) {
+      void this.mail.send({
+        to: SALES_EMAIL,
+        subject: `New Quote Request — ${payload.productSlug}`,
+        html: quoteRequestInternal(payload),
+      });
+    }
 
     return { id: inquiry.id, status: "received" };
   }
@@ -68,14 +76,16 @@ export class InquiriesService {
       },
     });
 
-    void this.mail.send({
-      to: SALES_EMAIL,
-      subject: `New Sell Request — ${payload.itemType ?? payload.fullName}`,
-      html: sellRequestInternal({
-        ...payload,
-        imageUrls: images?.map((i) => i.url) ?? [],
-      }),
-    });
+    if (this.emailNotificationsEnabled) {
+      void this.mail.send({
+        to: SALES_EMAIL,
+        subject: `New Sell Request — ${payload.itemType ?? payload.fullName}`,
+        html: sellRequestInternal({
+          ...payload,
+          imageUrls: images?.map((i) => i.url) ?? [],
+        }),
+      });
+    }
 
     return { id: inquiry.id, status: "received" };
   }
